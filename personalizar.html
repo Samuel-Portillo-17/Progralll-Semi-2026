@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personaliza tu diseño | Akari Store</title>
+
+    <link rel="stylesheet" href="/css/personalizar.css">
+</head>
+
+<body>
+
+<!-- =================================
+     BARRA DE NAVEGACIÓN
+================================== -->
+
+<nav class="navbar-akari">
+    <div class="contenedor-nav">
+
+        <a href="/index.html" class="logo-nav">
+            AKARI STORE
+        </a>
+
+        <div class="menu-nav" id="menu">
+            <a href="/index.html">Inicio</a>
+            <a href="/catalogo.html">Catálogo</a>
+            <a href="/personalizar.html">Personalizar</a>
+            <a href="/pedidos.html">Mis pedidos</a>
+        </div>
+
+        <div class="usuario-nav">
+            <span id="nombreUsuario"></span>
+
+            <button type="button" id="btnCerrarSesion">
+                Cerrar sesión
+            </button>
+        </div>
+
+        <button type="button" id="menuToggle" class="menu-toggle">
+            ☰
+        </button>
+
+    </div>
+</nav>
+
+
+<!-- =================================
+     CONTENIDO PRINCIPAL
+================================== -->
+
+<div class="contenedor">
+
+    <header class="encabezado">
+        <h1>Personaliza tu camisa</h1>
+        <p>Crea un diseño único con tus ideas y preferencias.</p>
+    </header>
+
+
+    <form id="formPersonalizar" enctype="multipart/form-data">
+
+        <!-- SECCIÓN 1: PRODUCTO -->
+
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+                <div class="numero">01</div>
+
+                <div>
+                    <h2>Producto</h2>
+                    <p>Selecciona el tipo de camisa que deseas.</p>
+                </div>
+            </div>
+
+            <div class="campos">
+
+                <div class="campo">
+                    <label for="producto">Tipo de producto *</label>
+
+                    <select id="producto" name="producto" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Camisa normal">Camisa normal</option>
+                        <option value="Camisa oversize">Camisa oversize</option>
+                        <option value="Crop top">Crop top</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo_pedido">Tipo de pedido *</label>
+
+                    <select id="tipo_pedido" name="tipo_pedido" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="Por unidad">Por unidad</option>
+                        <option value="Por mayor">Por mayor</option>
+                        <option value="Por docena">Por docena</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidad">Cantidad *</label>
+
+                    <input
+                        type="number"
+                        id="cantidad"
+                        name="cantidad"
+                        min="1"
+                        max="500"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="talla">Talla *</label>
+
+                    <select id="talla" name="talla" required>
+                        <option value="">Selecciona una talla</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                        <option value="Varias tallas">Varias tallas</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="color">Color de la camisa *</label>
+
+                    <select id="color" name="color" required>
+                        <option value="">Selecciona un color</option>
+                        <option value="Negro">Negro</option>
+                        <option value="Blanco">Blanco</option>
+                        <option value="Beige">Beige</option>
+                        <option value="Azul">Azul</option>
+                        <option value="Verde">Verde</option>
+                        <option value="Vino">Vino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN 2: DISEÑO -->
+
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+                <div class="numero">02</div>
+
+                <div>
+                    <h2>Detalles del diseño</h2>
+                    <p>Cuéntanos cómo quieres tu camisa.</p>
+                </div>
+            </div>
+
+            <div class="campos">
+
+                <div class="campo completo">
+                    <label for="tema">Tema o idea del diseño *</label>
+
+                    <input
+                        type="text"
+                        id="tema"
+                        name="tema"
+                        placeholder="Ej. Anime, cantante, pareja, fotografías..."
+                        required
+                    >
+                </div>
+
+                <div class="campo completo">
+                    <label for="frase">Frase personalizada</label>
+
+                    <input
+                        type="text"
+                        id="frase"
+                        name="frase"
+                        maxlength="250"
+                        placeholder="Escribe la frase que deseas agregar"
+                    >
+                </div>
+
+                <div class="campo completo">
+                    <label for="cancion">Canción o artista</label>
+
+                    <input
+                        type="text"
+                        id="cancion"
+                        name="cancion"
+                        placeholder="Opcional"
+                    >
+                </div>
+
+                <div class="campo completo">
+                    <label for="detalles">Detalles adicionales</label>
+
+                    <textarea
+                        id="detalles"
+                        name="detalles"
+                        rows="4"
+                        placeholder="Describe dónde quieres las imágenes, colores, letras y otros detalles..."
+                    ></textarea>
+                </div>
+
+                <div class="campo completo">
+                    <label for="fotos">Fotografías de referencia</label>
+
+                    <input
+                        type="file"
+                        id="fotos"
+                        name="fotos"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                    >
+
+                    <small>
+                        Puedes adjuntar hasta 6 fotografías.
+                        Máximo 5 MB por fotografía.
+                    </small>
+
+                    <div id="listaFotos" class="lista-fotos"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN 3: DATOS DEL CLIENTE -->
+
+        <section class="seccion">
+
+            <div class="titulo-seccion">
+                <div class="numero">03</div>
+
+                <div>
+                    <h2>Datos del cliente</h2>
+                    <p>Necesitamos tus datos para comunicarnos contigo.</p>
+                </div>
+            </div>
+
+            <div class="campos">
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo *</label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Número de WhatsApp *</label>
+
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        maxlength="25"
+                        placeholder="Ej. 60117459"
+                        required
+                    >
+                </div>
+
+                <div class="campo completo">
+                    <label for="departamento">Departamento y municipio *</label>
+
+                    <input
+                        type="text"
+                        id="departamento"
+                        name="departamento"
+                        placeholder="Ej. Usulután, Jiquilisco"
+                        required
+                    >
+                </div>
+
+                <div class="campo completo">
+                    <label for="direccion">Dirección de entrega</label>
+
+                    <textarea
+                        id="direccion"
+                        name="direccion"
+                        rows="3"
+                        placeholder="Escribe tu dirección si aplica"
+                    ></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="ubicacion">Ubicación de referencia</label>
+
+                    <input
+                        type="text"
+                        id="ubicacion"
+                        name="ubicacion"
+                        placeholder="Punto de referencia"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="metodo_entrega">Método de entrega *</label>
+
+                    <select
+                        id="metodo_entrega"
+                        name="metodo_entrega"
+                        required
+                    >
+                        <option value="">Selecciona una opción</option>
+                        <option value="Envío a domicilio">Envío a domicilio</option>
+                        <option value="Punto de entrega">Punto de entrega</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ACEPTACIÓN -->
+
+        <div class="aceptacion">
+            <label>
+                <input type="checkbox" id="acepto" required>
+                Confirmo que los datos proporcionados son correctos.
+            </label>
+        </div>
+
+
+        <!-- MENSAJES -->
+
+        <div id="mensaje" class="mensaje"></div>
+
+
+        <!-- BOTÓN ENVIAR -->
+
+        <button type="submit" id="btnEnviar" class="btn-enviar">
+            Enviar solicitud de personalización
+        </button>
+
+        <p class="nota">
+            Revisaremos tu solicitud y nos comunicaremos contigo para confirmar
+            los detalles de tu diseño.
+        </p>
+
+    </form>
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script>
+
+// =================================
+// VARIABLES
+// =================================
+
+const formulario = document.getElementById("formPersonalizar");
+const inputFotos = document.getElementById("fotos");
+const listaFotos = document.getElementById("listaFotos");
+const mensaje = document.getElementById("mensaje");
+const btnEnviar = document.getElementById("btnEnviar");
+
+const numeroWhatsApp = "50360117459";
+
+
+// =================================
+// MOSTRAR NOMBRE DEL USUARIO
+// =================================
+
+const nombreUsuario = document.getElementById("nombreUsuario");
+
+if (nombreUsuario) {
+    nombreUsuario.textContent =
+        localStorage.getItem("nombre") ||
+        localStorage.getItem("usuario") ||
+        "";
+}
+
+
+// =================================
+// CERRAR SESIÓN
+// =================================
+
+document.getElementById("btnCerrarSesion")
+    .addEventListener("click", async function () {
+
+        if (!confirm("¿Estás seguro de que deseas cerrar sesión?")) {
+            return;
+        }
+
+        try {
+
+            const respuesta = await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (!respuesta.ok) {
+                alert("No se pudo cerrar la sesión.");
+                return;
+            }
+
+            localStorage.removeItem("usuario");
+            localStorage.removeItem("nombre");
+            localStorage.removeItem("rol");
+
+            window.location.href = "/login.html";
+
+        } catch (error) {
+
+            alert("Error al cerrar sesión.");
+
+        }
+
+    });
+
+
+// =================================
+// MENÚ PARA CELULARES
+// =================================
+
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+menuToggle.addEventListener("click", function () {
+    menu.classList.toggle("menu-abierto");
+});
+
+
+// =================================
+// MOSTRAR FOTOGRAFÍAS
+// =================================
+
+inputFotos.addEventListener("change", function () {
+
+    listaFotos.innerHTML = "";
+
+    const archivos = Array.from(this.files);
+
+    if (archivos.length > 6) {
+
+        alert("Solo puedes seleccionar un máximo de 6 fotografías.");
+
+        this.value = "";
+        return;
+
+    }
+
+    for (const archivo of archivos) {
+
+        const extension = archivo.name
+            .split(".")
+            .pop()
+            .toLowerCase();
+
+        if (!["jpg", "jpeg", "png", "webp"].includes(extension)) {
+
+            alert("Solo se permiten imágenes JPG, JPEG, PNG o WEBP.");
+
+            this.value = "";
+            listaFotos.innerHTML = "";
+            return;
+
+        }
+
+        if (archivo.size > 5 * 1024 * 1024) {
+
+            alert("Cada fotografía debe pesar máximo 5 MB.");
+
+            this.value = "";
+            listaFotos.innerHTML = "";
+            return;
+
+        }
+
+        const chip = document.createElement("span");
+
+        chip.className = "foto-chip";
+        chip.textContent = archivo.name;
+
+        listaFotos.appendChild(chip);
+
+    }
+
+});
+
+
+// =================================
+// ENVIAR SOLICITUD
+// =================================
+
+formulario.addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    if (!formulario.reportValidity()) {
+        return;
+    }
+
+    const datos = new FormData(formulario);
+
+    // Abrir una ventana para WhatsApp antes de la petición
+    const ventanaWhatsApp = window.open("about:blank", "_blank");
+
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando solicitud...";
+
+    mensaje.className = "mensaje";
+    mensaje.textContent = "";
+
+    try {
+
+        // Guardar solicitud en el servidor
+
+        const respuesta = await fetch("/disenos/crear", {
+            method: "POST",
+            body: datos,
+            credentials: "same-origin"
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.estado) {
+
+            throw new Error(
+                resultado.mensaje || "No se pudo enviar la solicitud."
+            );
+
+        }
+
+
+        // =================================
+        // RECUPERAR DATOS
+        // =================================
+
+        const nombre = datos.get("nombre");
+        const telefono = datos.get("telefono");
+        const departamento = datos.get("departamento");
+
+        const direccion = datos.get("direccion") || "No especificada";
+        const ubicacion = datos.get("ubicacion") || "No especificada";
+
+        const producto = datos.get("producto");
+        const tipoPedido = datos.get("tipo_pedido");
+        const cantidad = datos.get("cantidad");
+        const talla = datos.get("talla");
+        const color = datos.get("color");
+
+        const tema = datos.get("tema");
+        const frase = datos.get("frase") || "No especificada";
+        const cancion = datos.get("cancion") || "No especificada";
+        const detalles = datos.get("detalles") || "Sin detalles adicionales";
+
+        const metodoEntrega = datos.get("metodo_entrega");
+
+
+        // Nombres de las fotografías
+
+        const fotos = Array.from(inputFotos.files);
+
+        const nombresFotos = fotos.length
+            ? fotos.map((foto, i) => `${i + 1}. ${foto.name}`).join("\n")
+            : "No adjuntó fotografías";
+
+
+        // =================================
+        // CREAR REPORTE
+        // =================================
+
+        const reporte = `
+¡NUEVA SOLICITUD DE PERSONALIZACIÓN!
+AKARI STORE
+
+DATOS DEL CLIENTE
+
+Nombre: ${nombre}
+WhatsApp: ${telefono}
+Departamento y municipio: ${departamento}
+Dirección: ${direccion}
+Ubicación de referencia: ${ubicacion}
+
+PRODUCTO
+
+Producto: ${producto}
+Tipo de pedido: ${tipoPedido}
+Cantidad: ${cantidad}
+Talla: ${talla}
+Color: ${color}
+
+DETALLES DEL DISEÑO
+
+Tema: ${tema}
+Frase personalizada: ${frase}
+Canción o artista: ${cancion}
+Detalles adicionales: ${detalles}
+
+FOTOGRAFÍAS DE REFERENCIA
+
+${nombresFotos}
+
+ENTREGA
+
+Método: ${metodoEntrega}
+
+La solicitud fue registrada en el sistema.
+        `.trim();
+
+
+        // =================================
+        // ABRIR WHATSAPP
+        // =================================
+
+        const enlaceWhatsApp =
+            "https://wa.me/" +
+            numeroWhatsApp +
+            "?text=" +
+            encodeURIComponent(reporte);
+
+        if (ventanaWhatsApp && !ventanaWhatsApp.closed) {
+
+            ventanaWhatsApp.location.href = enlaceWhatsApp;
+
+        } else {
+
+            window.location.href = enlaceWhatsApp;
+
+        }
+
+
+        // =================================
+        // CONFIRMACIÓN
+        // =================================
+
+        mensaje.className = "mensaje exito";
+
+        mensaje.textContent =
+            "¡Solicitud guardada! Revisa WhatsApp y presiona enviar para compartir el reporte.";
+
+        formulario.reset();
+
+        listaFotos.innerHTML = "";
+
+    } catch (error) {
+
+        if (ventanaWhatsApp && !ventanaWhatsApp.closed) {
+            ventanaWhatsApp.close();
+        }
+
+        mensaje.className = "mensaje error";
+        mensaje.textContent = error.message;
+
+    } finally {
+
+        btnEnviar.disabled = false;
+
+        btnEnviar.textContent =
+            "Enviar solicitud de personalización";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
